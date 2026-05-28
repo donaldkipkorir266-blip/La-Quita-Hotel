@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Quita Hotel & Suites | Nakuru, Kenya</title>
+    <meta name="description" content="Experience premium accommodation, fine dining, and Kenyan hospitality at La Quita Hotel & Suites in Nakuru.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (Script for Config) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        hotel: {
+                            beige: '#f5efe6',
+                            gold: '#b38b59',
+                            dark: '#1f1f1f',
+                            light: '#f8f8f8',
+                            btn: '#222222',
+                            darkbg: '#121212',
+                            darkcard: '#1e1e1e'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1542314831-c6a4d14d885f?auto=format&fit=crop&w=1920&q=80')",
+                        'cta-pattern': "linear-gradient(to right, rgba(179,139,89,0.9), rgba(31,31,31,0.9)), url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #b38b59; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #967448; }
+
+        /* Loader */
+        #loader {
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        /* View Transitions */
+        .view {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Image Hover Effects */
+        .img-hover-zoom { overflow: hidden; }
+        .img-hover-zoom img { transition: transform 0.7s ease; }
+        .img-hover-zoom:hover img { transform: scale(1.1); }
+        
+        /* Navbar transitions */
+        #navbar { transition: all 0.3s ease; }
+        .nav-scrolled { background: rgba(255,255,255,0.95) !important; backdrop-filter: blur(10px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .dark .nav-scrolled { background: rgba(31,31,31,0.95) !important; }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #b38b59; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active-link::after { width: 100%; }
+
+        /* Forms */
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #b38b59; box-shadow: 0 0 0 1px #b38b59; }
+
+        /* Toast Message */
+        .toast {
+            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%);
+            background: #222; color: white; padding: 12px 24px; border-radius: 30px;
+            z-index: 9999; transition: bottom 0.4s ease; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .toast.show { bottom: 30px; }
+        .toast i { color: #b38b59; }
+
+        /* Masonry */
+        .masonry { column-count: 1; column-gap: 1rem; }
+        @media (min-width: 640px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="font-inter text-hotel-dark bg-white dark:bg-hotel-darkbg dark:text-hotel-light transition-colors duration-300 antialiased">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="fixed inset-0 bg-hotel-beige dark:bg-hotel-dark flex flex-col items-center justify-center z-[10000]">
+        <div class="w-16 h-16 border-4 border-hotel-gold border-t-transparent rounded-full animate-spin mb-4"></div>
+        <h2 class="font-playfair text-2xl font-bold tracking-widest text-hotel-dark dark:text-white uppercase">La Quita</h2>
+        <p class="text-sm tracking-widest text-gray-500 mt-2 uppercase font-poppins">Loading Experience</p>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 py-4 lg:py-6 text-white bg-transparent">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" onclick="navigate('home')" class="group flex flex-col items-start cursor-pointer">
+                <span class="font-playfair text-2xl lg:text-3xl font-bold tracking-wider group-hover:text-hotel-gold transition-colors">LA QUITA</span>
+                <span class="font-poppins text-[10px] lg:text-xs tracking-[0.2em] uppercase opacity-80">Hotel & Suites</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-8 font-poppins text-sm uppercase tracking-wide">
+                <a href="#" onclick="navigate('home')" class="nav-link nav-text active-link">Home</a>
+                <a href="#" onclick="navigate('rooms')" class="nav-link nav-text">Rooms</a>
+                <a href="#" onclick="navigate('restaurant')" class="nav-link nav-text">Restaurant</a>
+                <a href="#" onclick="navigate('gallery')" class="nav-link nav-text">Gallery</a>
+                <a href="#" onclick="navigate('events')" class="nav-link nav-text">Events</a>
+                <a href="#" onclick="navigate('about')" class="nav-link nav-text">About</a>
+                <a href="#" onclick="navigate('contact')" class="nav-link nav-text">Contact</a>
+            </div>
+
+            <!-- Portal Button & Dark Mode -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button onclick="toggleDarkMode()" class="w-10 h-10 rounded-full bg-black/20 hover:bg-hotel-gold transition flex items-center justify-center backdrop-blur-sm nav-text">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                </button>
+                <button onclick="navigate('portal')" class="bg-hotel-btn text-white px-6 py-2.5 rounded-full font-poppins text-sm tracking-wider hover:bg-hotel-gold transition-all shadow-lg hover:shadow-hotel-gold/50">
+                    PORTAL
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl nav-text">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white dark:bg-hotel-dark shadow-xl border-t border-gray-100 dark:border-gray-800 flex-col py-4 font-poppins text-hotel-dark dark:text-white uppercase tracking-wide text-sm">
+            <a href="#" onclick="navigate('home'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Home</a>
+            <a href="#" onclick="navigate('rooms'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Rooms</a>
+            <a href="#" onclick="navigate('restaurant'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Restaurant & Food</a>
+            <a href="#" onclick="navigate('gallery'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Gallery</a>
+            <a href="#" onclick="navigate('events'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Events & Meetings</a>
+            <a href="#" onclick="navigate('booking'); toggleMobileMenu()" class="px-6 py-3 text-hotel-gold font-bold hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Book a Room</a>
+            <a href="#" onclick="navigate('about'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">About Us</a>
+            <a href="#" onclick="navigate('contact'); toggleMobileMenu()" class="px-6 py-3 hover:bg-hotel-beige dark:hover:bg-gray-800 transition">Contact Us</a>
+            <div class="px-6 py-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-800 mt-2">
+                <button onclick="navigate('portal'); toggleMobileMenu()" class="bg-hotel-btn text-white px-6 py-2 rounded-full hover:bg-hotel-gold transition">Portal</button>
+                <button onclick="toggleDarkMode()" class="text-xl p-2"><i id="theme-icon-mobile" class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="main-content" class="min-h-screen">
+
+        <!-- ================= HOME VIEW ================= -->
+        <div id="home-view" class="view active">
+            <!-- Hero Section -->
+            <section class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+                <div class="absolute inset-0 bg-black/40"></div> <!-- Extra dark overlay -->
+                <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto mt-20">
+                    <span class="block font-poppins text-sm md:text-base tracking-[0.3em] text-hotel-gold mb-4 uppercase">Welcome to Nakuru</span>
+                    <h1 class="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight drop-shadow-lg">Luxury, Comfort & <br><span class="italic font-light">Kenyan Hospitality</span></h1>
+                    <p class="font-inter text-lg md:text-xl font-light mb-10 text-gray-200 max-w-2xl mx-auto">Experience premium accommodation and fine dining in the heart of the Rift Valley.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="navigate('rooms')" class="w-full sm:w-auto bg-hotel-gold text-white px-8 py-4 rounded-full font-poppins tracking-wider hover:bg-white hover:text-hotel-gold transition-all duration-300 shadow-xl text-sm font-semibold uppercase">
+                            Book a Room
+                        </button>
+                        <button onclick="navigate('restaurant')" class="w-full sm:w-auto bg-transparent border border-white text-white px-8 py-4 rounded-full font-poppins tracking-wider hover:bg-white hover:text-hotel-dark transition-all duration-300 text-sm font-semibold uppercase">
+                            Order Food
+                        </button>
+                    </div>
+                </div>
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+                    <a href="#welcome" class="text-white opacity-70 hover:opacity-100 hover:text-hotel-gold transition">
+                        <i class="fas fa-chevron-down text-2xl"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Welcome/About Snippet -->
+            <section id="welcome" class="py-24 bg-white dark:bg-hotel-darkbg px-4">
+                <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold">About La Quita</span>
+                        <h2 class="font-playfair text-4xl md:text-5xl mt-4 mb-6 text-hotel-dark dark:text-white leading-tight">A Sanctuary of Elegance in Nakuru.</h2>
+                        <p class="text-gray-600 dark:text-gray-300 font-inter leading-relaxed mb-8 text-lg">
+                            Located along Elementaita Road, La Quita Hotel & Suites is your premier destination for luxury and relaxation. Whether you are exploring the breathtaking Lake Nakuru National Park, attending a business conference, or seeking a serene weekend getaway, we offer world-class amenities infused with warm Kenyan hospitality.
+                        </p>
+                        <button onclick="navigate('about')" class="group flex items-center gap-2 text-hotel-dark dark:text-white font-poppins uppercase tracking-wider text-sm font-semibold hover:text-hotel-gold transition">
+                            Discover More <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </div>
+                    <div class="lg:w-1/2 relative">
+                        <div class="img-hover-zoom rounded-2xl shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Hotel Interior" class="w-full h-auto rounded-2xl">
+                        </div>
+                        <div class="absolute -bottom-8 -left-8 bg-hotel-beige dark:bg-hotel-darkcard p-8 rounded-2xl shadow-xl hidden md:block border border-gray-100 dark:border-gray-800">
+                            <h3 class="font-playfair text-4xl text-hotel-gold mb-1">5★</h3>
+                            <p class="font-poppins text-sm uppercase tracking-wide dark:text-gray-300">Luxury Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 Card Gallery Section -->
+            <section class="py-24 bg-hotel-light dark:bg-hotel-darkcard px-4">
+                <div class="container mx-auto max-w-7xl">
+                    <div class="text-center mb-16">
+                        <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold">Experiences</span>
+                        <h2 class="font-playfair text-4xl md:text-5xl mt-4 text-hotel-dark dark:text-white">Create Lasting Memories</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Card 1 -->
+                        <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1576013551627-147321587426?auto=format&fit=crop&w=600&q=80" alt="Swimming Pool" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                                <h3 class="font-playfair text-white text-2xl mb-2 font-bold uppercase">Fun in the Sun</h3>
+                                <p class="text-gray-300 font-inter text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Relax by our temperature-controlled pristine swimming pool.</p>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?auto=format&fit=crop&w=600&q=80" alt="Spa and Relaxation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                                <h3 class="font-playfair text-white text-2xl mb-2 font-bold uppercase">Ready for Playtime</h3>
+                                <p class="text-gray-300 font-inter text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Engage in family-friendly recreational activities on our grounds.</p>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Fine Dining" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                                <h3 class="font-playfair text-white text-2xl mb-2 font-bold uppercase">Playground in Action</h3>
+                                <p class="text-gray-300 font-inter text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Culinary adventures await at our signature restaurant.</p>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="group relative rounded-2xl overflow-hidden shadow-lg h-96 cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80" alt="Luxury Room" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                                <h3 class="font-playfair text-white text-2xl mb-2 font-bold uppercase">Circle of Joy</h3>
+                                <p class="text-gray-300 font-inter text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Gather your loved ones in our spacious executive suites.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ROOMS VIEW ================= -->
+        <div id="rooms-view" class="view">
+            <!-- Header -->
+            <div class="pt-32 pb-16 bg-hotel-beige dark:bg-hotel-darkcard text-center px-4">
+                <h1 class="font-playfair text-4xl md:text-6xl text-hotel-dark dark:text-white font-bold mb-4">Accommodation</h1>
+                <p class="font-inter text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Discover comfort redefined. Each room is designed with elegance and equipped with modern amenities for a perfect stay in Nakuru.</p>
+            </div>
+
+            <!-- Rooms Grid -->
+            <section class="py-20 px-4 bg-white dark:bg-hotel-darkbg">
+                <div class="container mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="rooms-container">
+                    <!-- JavaScript will populate rooms here to keep HTML dry, but for realism we hardcode a few -->
+                    
+                    <!-- Room 1 -->
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Standard Room" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-4 right-4 bg-white dark:bg-hotel-dark text-hotel-dark dark:text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">2 Guests</div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-playfair text-2xl font-bold dark:text-white">Standard Room</h3>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500 block">From</span>
+                                    <span class="text-hotel-gold font-bold text-xl">KES 10,000</span><span class="text-xs text-gray-500">/night</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 font-inter text-sm mb-6 flex-grow">A cozy and elegant room perfect for solo travelers or couples. Features a queen-size bed and modern en-suite.</p>
+                            <div class="flex gap-4 mb-6 text-gray-500 dark:text-gray-400 text-sm">
+                                <span title="Air Conditioning"><i class="fas fa-snowflake"></i> A/C</span>
+                                <span title="Free WiFi"><i class="fas fa-wifi"></i> WiFi</span>
+                                <span title="Smart TV"><i class="fas fa-tv"></i> TV</span>
+                                <span title="Breakfast Included"><i class="fas fa-coffee"></i> B&B</span>
+                            </div>
+                            <button onclick="openBookingModal('Standard Room', 10000)" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-3 rounded-xl font-poppins uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-md">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Room 2 -->
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-4 right-4 bg-hotel-gold text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">Popular</div>
+                            <div class="absolute top-4 left-4 bg-white dark:bg-hotel-dark text-hotel-dark dark:text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">2 Guests</div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-playfair text-2xl font-bold dark:text-white">Deluxe Room</h3>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500 block">From</span>
+                                    <span class="text-hotel-gold font-bold text-xl">KES 15,000</span><span class="text-xs text-gray-500">/night</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 font-inter text-sm mb-6 flex-grow">Extra space and enhanced comfort with premium linens, a king-size bed, and a private balcony overlooking the city.</p>
+                            <div class="flex gap-4 mb-6 text-gray-500 dark:text-gray-400 text-sm">
+                                <span title="Air Conditioning"><i class="fas fa-snowflake"></i> A/C</span>
+                                <span title="Free WiFi"><i class="fas fa-wifi"></i> WiFi</span>
+                                <span title="Smart TV"><i class="fas fa-tv"></i> TV</span>
+                                <span title="Breakfast Included"><i class="fas fa-coffee"></i> B&B</span>
+                            </div>
+                            <button onclick="openBookingModal('Deluxe Room', 15000)" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-3 rounded-xl font-poppins uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-md">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Room 3 -->
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Executive Suite" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-4 right-4 bg-white dark:bg-hotel-dark text-hotel-dark dark:text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">3 Guests</div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-playfair text-2xl font-bold dark:text-white">Executive Suite</h3>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500 block">From</span>
+                                    <span class="text-hotel-gold font-bold text-xl">KES 25,000</span><span class="text-xs text-gray-500">/night</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 font-inter text-sm mb-6 flex-grow">The ultimate luxury experience featuring a separate lounge area, spacious bathroom with a soaking tub, and VIP amenities.</p>
+                            <div class="flex flex-wrap gap-4 mb-6 text-gray-500 dark:text-gray-400 text-sm">
+                                <span title="Air Conditioning"><i class="fas fa-snowflake"></i> A/C</span>
+                                <span title="Free WiFi"><i class="fas fa-wifi"></i> WiFi</span>
+                                <span title="Smart TV"><i class="fas fa-tv"></i> TV</span>
+                                <span title="Bathtub"><i class="fas fa-bath"></i> Tub</span>
+                                <span title="Mini Bar"><i class="fas fa-glass-martini-alt"></i> Bar</span>
+                            </div>
+                            <button onclick="openBookingModal('Executive Suite', 25000)" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-3 rounded-xl font-poppins uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-md">Book Now</button>
+                        </div>
+                    </div>
+                     <!-- Room 4 -->
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Family Suite" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-4 right-4 bg-white dark:bg-hotel-dark text-hotel-dark dark:text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">4-5 Guests</div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-playfair text-2xl font-bold dark:text-white">Family Suite</h3>
+                                <div class="text-right">
+                                    <span class="text-sm text-gray-500 block">From</span>
+                                    <span class="text-hotel-gold font-bold text-xl">KES 35,000</span><span class="text-xs text-gray-500">/night</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 font-inter text-sm mb-6 flex-grow">Two interconnected rooms creating a massive space for family bonding. Comes with kid-friendly amenities.</p>
+                            <div class="flex gap-4 mb-6 text-gray-500 dark:text-gray-400 text-sm">
+                                <span title="Air Conditioning"><i class="fas fa-snowflake"></i> A/C</span>
+                                <span title="Free WiFi"><i class="fas fa-wifi"></i> WiFi</span>
+                                <span title="Breakfast Included"><i class="fas fa-coffee"></i> B&B</span>
+                            </div>
+                            <button onclick="openBookingModal('Family Suite', 35000)" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-3 rounded-xl font-poppins uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-md">Book Now</button>
+                        </div>
+                    </div>
+                    <!-- Room 5 -->
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-gray-800 flex flex-col lg:col-span-2">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Honeymoon Suite" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                            <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md"><i class="fas fa-heart"></i> Romantic</div>
+                            <div class="absolute top-4 left-4 bg-white dark:bg-hotel-dark text-hotel-dark dark:text-white px-3 py-1 rounded-full text-xs font-poppins font-semibold shadow-md">2 Guests</div>
+                        </div>
+                        <div class="p-8 flex flex-col md:flex-row flex-grow gap-6">
+                            <div class="flex-grow">
+                                <h3 class="font-playfair text-3xl font-bold dark:text-white mb-2">Honeymoon Suite</h3>
+                                <p class="text-gray-600 dark:text-gray-400 font-inter text-sm mb-4 max-w-lg">Designed for romance. Features a four-poster bed, complimentary champagne, private jacuzzi, and panoramic views of Nakuru.</p>
+                                <div class="flex flex-wrap gap-4 mb-6 text-gray-500 dark:text-gray-400 text-sm">
+                                    <span title="Air Conditioning"><i class="fas fa-snowflake"></i> A/C</span>
+                                    <span title="Jacuzzi"><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                                    <span title="Room Service"><i class="fas fa-concierge-bell"></i> 24/7 Room Service</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col justify-end min-w-[200px] border-t md:border-t-0 md:border-l border-gray-200 dark:border-gray-700 pt-4 md:pt-0 md:pl-6">
+                                <div class="text-right mb-4">
+                                    <span class="text-sm text-gray-500 block">Experience from</span>
+                                    <span class="text-hotel-gold font-bold text-2xl block">KES 40,000</span><span class="text-xs text-gray-500">/night</span>
+                                </div>
+                                <button onclick="openBookingModal('Honeymoon Suite', 40000)" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-4 rounded-xl font-poppins uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-md">Book The Suite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= RESTAURANT VIEW ================= -->
+        <div id="restaurant-view" class="view">
+             <!-- Header -->
+             <div class="pt-32 pb-16 bg-cover bg-center relative" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');">
+                <div class="text-center px-4 relative z-10">
+                    <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold block mb-2">Culinary Excellence</span>
+                    <h1 class="font-playfair text-4xl md:text-6xl text-white font-bold mb-4">La Quita Dining</h1>
+                    <p class="font-inter text-gray-200 max-w-2xl mx-auto">Savor authentic Kenyan cuisine and international dishes prepared by our master chefs. Order directly to your room or home.</p>
+                </div>
+            </div>
+
+            <section class="py-12 bg-white dark:bg-hotel-darkbg px-4 relative">
+                <div class="container mx-auto max-w-7xl flex flex-col lg:flex-row gap-8">
+                    <!-- Menu Categories & Grid -->
+                    <div class="lg:w-3/4">
+                        <!-- Filters -->
+                        <div class="flex flex-wrap gap-2 mb-8 border-b border-gray-200 dark:border-gray-800 pb-4">
+                            <button class="menu-filter active bg-hotel-gold text-white px-5 py-2 rounded-full font-poppins text-sm" data-category="all">All</button>
+                            <button class="menu-filter text-gray-600 dark:text-gray-300 hover:bg-hotel-beige dark:hover:bg-gray-800 px-5 py-2 rounded-full font-poppins text-sm transition" data-category="breakfast">Breakfast</button>
+                            <button class="menu-filter text-gray-600 dark:text-gray-300 hover:bg-hotel-beige dark:hover:bg-gray-800 px-5 py-2 rounded-full font-poppins text-sm transition" data-category="mains">Main Courses</button>
+                            <button class="menu-filter text-gray-600 dark:text-gray-300 hover:bg-hotel-beige dark:hover:bg-gray-800 px-5 py-2 rounded-full font-poppins text-sm transition" data-category="drinks">Drinks</button>
+                        </div>
+
+                        <!-- Menu Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="menu-grid">
+                            <!-- Items generated via JS for dynamic filtering, but seeded here for initial render -->
+                        </div>
+                    </div>
+
+                    <!-- Cart Sidebar -->
+                    <div class="lg:w-1/4">
+                        <div class="bg-gray-50 dark:bg-hotel-darkcard p-6 rounded-2xl border border-gray-200 dark:border-gray-800 sticky top-24 shadow-lg">
+                            <h3 class="font-playfair text-2xl font-bold mb-6 text-hotel-dark dark:text-white flex justify-between items-center">
+                                Your Order <i class="fas fa-shopping-cart text-hotel-gold"></i>
+                            </h3>
+                            
+                            <div id="cart-items" class="space-y-4 mb-6 max-h-64 overflow-y-auto pr-2">
+                                <!-- Cart items injected here -->
+                                <p class="text-gray-500 italic text-sm text-center py-4" id="empty-cart-msg">Your cart is empty.</p>
+                            </div>
+
+                            <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mb-6">
+                                <div class="flex justify-between font-bold text-lg dark:text-white">
+                                    <span>Total:</span>
+                                    <span id="cart-total" class="text-hotel-gold">KES 0</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <input type="text" id="customer-name" placeholder="Your Name / Room No." class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark focus:border-hotel-gold text-sm dark:text-white" required>
+                                <textarea id="order-notes" placeholder="Special Instructions..." class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark focus:border-hotel-gold text-sm h-20 resize-none dark:text-white"></textarea>
+                                
+                                <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] text-white py-3.5 rounded-xl font-poppins font-bold uppercase tracking-wider text-sm hover:bg-[#1ebe57] transition-colors shadow-md flex items-center justify-center gap-2">
+                                    <i class="fab fa-whatsapp text-lg"></i> Order via WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= GALLERY VIEW ================= -->
+        <div id="gallery-view" class="view">
+            <div class="pt-32 pb-10 text-center px-4">
+                <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold">Visual Journey</span>
+                <h1 class="font-playfair text-4xl md:text-5xl text-hotel-dark dark:text-white font-bold mt-2 mb-4">Hotel Gallery</h1>
+            </div>
+
+            <section class="py-10 px-4 bg-white dark:bg-hotel-darkbg min-h-screen">
+                <div class="container mx-auto max-w-7xl">
+                    <div class="masonry" id="gallery-masonry">
+                        <!-- Items seeded -->
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1542314831-c6a4d14d885f?auto=format&fit=crop&w=800&q=80" alt="Hotel Exterior" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Lobby" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Event Setup" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1576013551627-147321587426?auto=format&fit=crop&w=800&q=80" alt="Poolside" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Restaurant Dining" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="masonry-item rounded-xl overflow-hidden cursor-pointer" onclick="openLightbox(this.querySelector('img').src)">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Room View" class="w-full h-auto rounded-xl hover:scale-105 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= EVENTS VIEW ================= -->
+        <div id="events-view" class="view">
+            <section class="py-32 px-4 bg-hotel-beige dark:bg-hotel-darkcard">
+                <div class="container mx-auto max-w-6xl">
+                    <div class="text-center mb-16">
+                        <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold">Celebrate & Gather</span>
+                        <h1 class="font-playfair text-4xl md:text-5xl text-hotel-dark dark:text-white font-bold mt-2">Meetings & Events</h1>
+                        <p class="font-inter text-gray-600 dark:text-gray-300 mt-4 max-w-2xl mx-auto">Host your unforgettable moments at La Quita. From corporate conferences to fairytale weddings, our venues are designed to impress.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <!-- Wedding Card -->
+                        <div class="bg-white dark:bg-hotel-darkbg rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80" alt="Weddings" class="w-full h-80 object-cover">
+                            <div class="p-8 md:p-12">
+                                <h3 class="font-playfair text-3xl font-bold dark:text-white mb-4">Weddings & Galas</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">Say "I do" in an elegant setting. We provide full catering, decor assistance, and luxury accommodation for the bridal party.</p>
+                                <ul class="space-y-2 mb-8 text-sm font-poppins text-gray-500 dark:text-gray-400">
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> Grand Ballroom (up to 300 guests)</li>
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> Custom Menu Tastings</li>
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> Bridal Suite Included</li>
+                                </ul>
+                                <button onclick="navigate('contact')" class="border-2 border-hotel-dark dark:border-white text-hotel-dark dark:text-white px-8 py-3 rounded-full hover:bg-hotel-dark hover:text-white dark:hover:bg-white dark:hover:text-hotel-dark transition font-bold uppercase tracking-wider text-sm">Inquire Now</button>
+                            </div>
+                        </div>
+
+                        <!-- Conference Card -->
+                        <div class="bg-white dark:bg-hotel-darkbg rounded-3xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=1000&q=80" alt="Conferences" class="w-full h-80 object-cover">
+                            <div class="p-8 md:p-12">
+                                <h3 class="font-playfair text-3xl font-bold dark:text-white mb-4">Corporate Conferences</h3>
+                                <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">State-of-the-art facilities for productive meetings. High-speed internet, premium audio-visual equipment, and dedicated support.</p>
+                                <ul class="space-y-2 mb-8 text-sm font-poppins text-gray-500 dark:text-gray-400">
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> Multiple Boardrooms</li>
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> PA Systems & Projectors</li>
+                                    <li><i class="fas fa-check text-hotel-gold mr-2"></i> Business Lunch Packages</li>
+                                </ul>
+                                <button onclick="navigate('contact')" class="border-2 border-hotel-dark dark:border-white text-hotel-dark dark:text-white px-8 py-3 rounded-full hover:bg-hotel-dark hover:text-white dark:hover:bg-white dark:hover:text-hotel-dark transition font-bold uppercase tracking-wider text-sm">Request Proposal</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ABOUT VIEW ================= -->
+        <div id="about-view" class="view">
+            <section class="pt-32 pb-20 px-4 bg-white dark:bg-hotel-darkbg">
+                <div class="container mx-auto max-w-5xl text-center">
+                    <h1 class="font-playfair text-5xl font-bold mb-8 dark:text-white">Our Story</h1>
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c0d5b5a4?auto=format&fit=crop&w=1200&q=80" alt="Hotel Staff" class="w-full h-96 object-cover rounded-3xl shadow-2xl mb-12">
+                    
+                    <div class="text-left md:text-center max-w-3xl mx-auto space-y-6 text-gray-600 dark:text-gray-300 font-inter text-lg leading-relaxed">
+                        <p>Established with a vision to redefine luxury in the Rift Valley, La Quita Hotel & Suites has grown to become Nakuru's premier hospitality destination. Located gracefully along Elementaita Road, we blend modern architectural elegance with the warm, authentic spirit of Kenyan hospitality.</p>
+                        
+                        <p>Our proximity to world-renowned tourist sites, including Lake Nakuru National Park (home to millions of flamingos and the endangered rhino), makes us the perfect base camp for explorers, while our serene environment caters perfectly to business travelers and families seeking relaxation.</p>
+
+                        <p>At La Quita, every detail is meticulously curated. From our 24/7 dedicated customer care to our culinary experts crafting local and international delicacies, we guarantee an experience that feels like a home away from home, yet delightfully luxurious.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 text-center">
+                        <div>
+                            <h4 class="text-4xl font-playfair text-hotel-gold font-bold mb-2">50+</h4>
+                            <p class="font-poppins text-xs uppercase tracking-wider dark:text-gray-400">Luxury Rooms</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-playfair text-hotel-gold font-bold mb-2">24/7</h4>
+                            <p class="font-poppins text-xs uppercase tracking-wider dark:text-gray-400">Room Service</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-playfair text-hotel-gold font-bold mb-2">3</h4>
+                            <p class="font-poppins text-xs uppercase tracking-wider dark:text-gray-400">Conference Halls</p>
+                        </div>
+                        <div>
+                            <h4 class="text-4xl font-playfair text-hotel-gold font-bold mb-2">100%</h4>
+                            <p class="font-poppins text-xs uppercase tracking-wider dark:text-gray-400">Guest Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= CONTACT VIEW ================= -->
+        <div id="contact-view" class="view">
+            <section class="py-32 px-4 bg-hotel-light dark:bg-hotel-darkbg">
+                <div class="container mx-auto max-w-7xl">
+                    <div class="text-center mb-16">
+                        <span class="text-hotel-gold font-poppins tracking-[0.2em] text-sm uppercase font-semibold">Get In Touch</span>
+                        <h1 class="font-playfair text-4xl md:text-5xl text-hotel-dark dark:text-white font-bold mt-2">Contact La Quita</h1>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-12 bg-white dark:bg-hotel-darkcard rounded-3xl shadow-2xl overflow-hidden">
+                        <!-- Contact Info -->
+                        <div class="lg:w-1/3 bg-hotel-btn dark:bg-black text-white p-10 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-playfair text-2xl font-bold mb-8">Contact Information</h3>
+                                <div class="space-y-6 font-inter text-gray-300">
+                                    <p class="flex items-start gap-4">
+                                        <i class="fas fa-map-marker-alt text-hotel-gold text-xl mt-1"></i>
+                                        <span>Elementaita Road,<br>Nakuru, Kenya<br>(Code: M4CV+7Q)</span>
+                                    </p>
+                                    <p class="flex items-center gap-4">
+                                        <i class="fas fa-phone-alt text-hotel-gold text-xl"></i>
+                                        <a href="tel:+254759713882" class="hover:text-hotel-gold transition">0759 713882</a>
+                                    </p>
+                                    <p class="flex items-center gap-4">
+                                        <i class="fab fa-whatsapp text-hotel-gold text-xl"></i>
+                                        <a href="https://wa.me/254759713882" target="_blank" class="hover:text-hotel-gold transition">0759 713882</a>
+                                    </p>
+                                    <p class="flex items-center gap-4">
+                                        <i class="fas fa-envelope text-hotel-gold text-xl"></i>
+                                        <a href="mailto:info@laquitahotel.co.ke" class="hover:text-hotel-gold transition">info@laquitahotel.co.ke</a>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12">
+                                <h4 class="font-poppins uppercase tracking-wider text-sm mb-4 text-gray-400">Social Media</h4>
+                                <div class="flex gap-4">
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-hotel-gold transition"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-hotel-gold transition"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-hotel-gold transition"><i class="fab fa-twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form & Map -->
+                        <div class="lg:w-2/3 p-10">
+                            <form onsubmit="handleContact(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                                <div>
+                                    <label class="block text-sm font-poppins text-gray-600 dark:text-gray-400 mb-2">First Name</label>
+                                    <input type="text" required class="w-full border-b border-gray-300 dark:border-gray-700 bg-transparent py-2 focus:border-hotel-gold dark:text-white transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-poppins text-gray-600 dark:text-gray-400 mb-2">Last Name</label>
+                                    <input type="text" required class="w-full border-b border-gray-300 dark:border-gray-700 bg-transparent py-2 focus:border-hotel-gold dark:text-white transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-poppins text-gray-600 dark:text-gray-400 mb-2">Email Address</label>
+                                    <input type="email" required class="w-full border-b border-gray-300 dark:border-gray-700 bg-transparent py-2 focus:border-hotel-gold dark:text-white transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-poppins text-gray-600 dark:text-gray-400 mb-2">Phone Number</label>
+                                    <input type="tel" required class="w-full border-b border-gray-300 dark:border-gray-700 bg-transparent py-2 focus:border-hotel-gold dark:text-white transition-colors">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-poppins text-gray-600 dark:text-gray-400 mb-2">Message</label>
+                                    <textarea required rows="4" class="w-full border-b border-gray-300 dark:border-gray-700 bg-transparent py-2 focus:border-hotel-gold dark:text-white transition-colors resize-none"></textarea>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <button type="submit" class="bg-hotel-gold text-white px-8 py-3 rounded-full font-poppins uppercase tracking-wider text-sm hover:bg-hotel-btn transition-colors shadow-lg">Send Message</button>
+                                </div>
+                            </form>
+
+                            <!-- Map Embed -->
+                            <div class="h-64 rounded-xl overflow-hidden shadow-inner">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127641.8023447957!2d36.00224644520935!3d-0.30138927909376664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x18298d9bb5727eab%3A0xc621b18d8e578335!2sNakuru%2C%20Kenya!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PORTAL VIEW ================= -->
+        <div id="portal-view" class="view">
+            <section class="min-h-screen flex items-center justify-center bg-cover bg-center pt-20" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1551882547-ff40c0d5b5a4?auto=format&fit=crop&w=1920&q=80');">
+                <div class="bg-white dark:bg-hotel-darkcard p-10 rounded-3xl shadow-2xl w-full max-w-md mx-4 transform transition-all">
+                    <div class="text-center mb-8">
+                        <h2 class="font-playfair text-3xl font-bold text-hotel-dark dark:text-white">Portal Login</h2>
+                        <p class="text-gray-500 font-inter text-sm mt-2">Access your bookings and account</p>
+                    </div>
+
+                    <form onsubmit="handleLogin(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-poppins text-gray-700 dark:text-gray-300 mb-2">Email / User ID</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-hotel-dark focus:border-hotel-gold dark:text-white outline-none transition">
+                        </div>
+                        <div class="relative">
+                            <label class="block text-sm font-poppins text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                            <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-hotel-dark focus:border-hotel-gold dark:text-white outline-none transition">
+                            <button type="button" onclick="togglePassword()" class="absolute right-4 top-[38px] text-gray-400 hover:text-hotel-gold">
+                                <i id="eye-icon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <label class="flex items-center text-gray-600 dark:text-gray-400 cursor-pointer">
+                                <input type="checkbox" class="mr-2 accent-hotel-gold"> Remember me
+                            </label>
+                            <a href="#" class="text-hotel-gold hover:underline">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="w-full bg-hotel-btn dark:bg-hotel-gold text-white py-4 rounded-xl font-poppins font-bold uppercase tracking-wider text-sm hover:bg-hotel-gold transition-colors shadow-lg">Login Securely</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black/60 z-[100] hidden items-center justify-center backdrop-blur-sm px-4">
+        <div class="bg-white dark:bg-hotel-darkcard rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden animate-[fadeIn_0.3s_ease-out]">
+            <div class="bg-hotel-beige dark:bg-hotel-dark p-6 flex justify-between items-center border-b border-gray-200 dark:border-gray-700">
+                <h3 class="font-playfair text-2xl font-bold dark:text-white">Complete Booking</h3>
+                <button onclick="closeBookingModal()" class="text-gray-500 hover:text-red-500 text-2xl transition">&times;</button>
+            </div>
+            <div class="p-6 md:p-8">
+                <div class="mb-6 flex justify-between items-center bg-gray-50 dark:bg-hotel-dark p-4 rounded-xl">
+                    <div>
+                        <span class="block text-xs text-gray-500 uppercase font-poppins">Selected Room</span>
+                        <span id="modal-room-name" class="font-bold text-lg dark:text-white">Standard Room</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-xs text-gray-500 uppercase font-poppins">Price/Night</span>
+                        <span id="modal-room-price" class="font-bold text-hotel-gold text-lg">KES 10,000</span>
+                    </div>
+                </div>
+
+                <form onsubmit="submitBooking(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-poppins text-gray-600 dark:text-gray-400 mb-1">Check-in Date</label>
+                            <input type="date" id="checkin" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark text-sm dark:text-white" onchange="calculateTotal()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-poppins text-gray-600 dark:text-gray-400 mb-1">Check-out Date</label>
+                            <input type="date" id="checkout" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark text-sm dark:text-white" onchange="calculateTotal()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-poppins text-gray-600 dark:text-gray-400 mb-1">Guests</label>
+                            <select id="guests" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark text-sm dark:text-white">
+                                <option>1 Guest</option>
+                                <option>2 Guests</option>
+                                <option>3 Guests</option>
+                                <option>4+ Guests</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-poppins text-gray-600 dark:text-gray-400 mb-1">Full Name</label>
+                            <input type="text" id="guest-name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark text-sm dark:text-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-poppins text-gray-600 dark:text-gray-400 mb-1">Special Requests (Optional)</label>
+                        <textarea class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-hotel-dark text-sm resize-none dark:text-white"></textarea>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4 flex justify-between items-center">
+                        <div class="text-sm dark:text-white">
+                            Total Estimated Cost:<br>
+                            <span id="booking-total" class="text-xl font-bold text-hotel-gold">KES 0</span>
+                        </div>
+                        <button type="submit" class="bg-hotel-gold text-white px-8 py-3 rounded-xl font-poppins font-bold uppercase tracking-wider text-sm hover:bg-hotel-btn transition-colors shadow-lg">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="fixed inset-0 bg-black/95 z-[200] hidden items-center justify-center" onclick="closeLightbox()">
+        <button class="absolute top-6 right-8 text-white text-4xl hover:text-hotel-gold transition">&times;</button>
+        <img id="lightbox-img" src="" alt="Zoomed Image" class="max-w-[90%] max-h-[90vh] object-contain rounded-lg shadow-2xl">
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg" class="font-inter text-sm">Action successful!</span>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-40">
+        <button onclick="window.scrollTo(0,0)" id="back-to-top" class="w-12 h-12 bg-hotel-btn text-white rounded-full shadow-xl flex items-center justify-center hover:bg-hotel-gold transition opacity-0 translate-y-10">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/254759713882" target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-hotel-dark text-white pt-20 pb-10 border-t-4 border-hotel-gold">
+        <div class="container mx-auto max-w-7xl px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-16">
+            <div>
+                <h2 class="font-playfair text-2xl font-bold tracking-wider mb-6 text-hotel-gold">LA QUITA</h2>
+                <p class="text-gray-400 font-inter text-sm leading-relaxed mb-6">Experience luxury, comfort, and unmatched Kenyan hospitality in the heart of Nakuru. Your perfect getaway awaits.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-hotel-gold transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-hotel-gold transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-hotel-gold transition"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-poppins uppercase tracking-wider text-sm font-bold mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-gray-400 text-sm font-inter">
+                    <li><a href="#" onclick="navigate('home')" class="hover:text-hotel-gold transition">Home</a></li>
+                    <li><a href="#" onclick="navigate('rooms')" class="hover:text-hotel-gold transition">Accommodation</a></li>
+                    <li><a href="#" onclick="navigate('restaurant')" class="hover:text-hotel-gold transition">Restaurant Menu</a></li>
+                    <li><a href="#" onclick="navigate('gallery')" class="hover:text-hotel-gold transition">Gallery</a></li>
+                    <li><a href="#" onclick="navigate('contact')" class="hover:text-hotel-gold transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-poppins uppercase tracking-wider text-sm font-bold mb-6">Contact Us</h4>
+                <ul class="space-y-4 text-gray-400 text-sm font-inter">
+                    <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt mt-1 text-hotel-gold"></i> Elementaita Road, Nakuru</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-hotel-gold"></i> <a href="tel:0759713882" class="hover:text-white transition">0759 713882</a></li>
+                    <li class="flex items-center gap-3"><i class="fab fa-whatsapp text-hotel-gold"></i> <a href="https://wa.me/254759713882" class="hover:text-white transition">0759 713882</a></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-envelope text-hotel-gold"></i> <a href="mailto:info@laquitahotel.co.ke" class="hover:text-white transition">info@laquitahotel.co.ke</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-poppins uppercase tracking-wider text-sm font-bold mb-6">Newsletter</h4>
+                <p class="text-gray-400 font-inter text-sm mb-4">Subscribe to receive special offers and updates.</p>
+                <form onsubmit="handleSubscribe(event)" class="flex">
+                    <input type="email" placeholder="Your email address" required class="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-l-xl text-sm focus:outline-none focus:border-hotel-gold text-white">
+                    <button type="submit" class="bg-hotel-gold px-4 py-2 rounded-r-xl hover:bg-white hover:text-hotel-dark transition"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-white/10 text-center pt-8 text-gray-500 text-xs font-poppins flex flex-col md:flex-row justify-center gap-4 items-center">
+            <p>&copy; 2024 La Quita Hotel & Suites. All Rights Reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-hotel-gold transition">Privacy Policy</a>
+                <span>|</span>
+                <a href="#" class="hover:text-hotel-gold transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- System & UI State ---
+        let currentView = 'home';
+        
+        // Remove loader on window load
+        window.onload = () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+                setTimeout(() => loader.remove(), 500);
+            }, 800); // Artificial delay for premium feel
+            
+            initRestaurant();
+            checkScroll();
+        };
+
+        // Navigation (SPA Routing)
+        function navigate(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            // Show target view
+            document.getElementById(`${viewId}-view`).classList.add('active');
+            
+            // Update active link in desktop nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('onclick').includes(`'${viewId}'`)) {
+                    link.classList.add('active-link');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            currentView = viewId;
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            }
+        }
+
+        // Navbar Scroll Effect & Back to Top Button
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', checkScroll);
+
+        function checkScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-4', 'lg:py-6', 'text-white');
+                navbar.classList.add('py-2', 'text-hotel-dark', 'dark:text-white');
+                backToTop.classList.remove('opacity-0', 'translate-y-10');
+                backToTop.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                navbar.classList.remove('nav-scrolled', 'py-2', 'text-hotel-dark', 'dark:text-white');
+                navbar.classList.add('py-4', 'lg:py-6', 'text-white');
+                backToTop.classList.add('opacity-0', 'translate-y-10');
+                backToTop.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            const icons = [document.getElementById('theme-icon'), document.getElementById('theme-icon-mobile')];
+            
+            icons.forEach(icon => {
+                if(icon) {
+                    if (isDark) {
+                        icon.classList.remove('fa-moon');
+                        icon.classList.add('fa-sun');
+                    } else {
+                        icon.classList.remove('fa-sun');
+                        icon.classList.add('fa-moon');
+                    }
+                }
+            });
+            // Update local storage preference (optional, implementing basics)
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Lightbox System
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // --- Booking System Logic ---
+        let currentBookingPrice = 0;
+        let currentBookingRoom = '';
+
+        function openBookingModal(roomName, price) {
+            currentBookingRoom = roomName;
+            currentBookingPrice = price;
+            
+            document.getElementById('modal-room-name').innerText = roomName;
+            document.getElementById('modal-room-price').innerText = `KES ${price.toLocaleString()}`;
+            
+            // Set min dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').min = today;
+            document.getElementById('checkout').min = today;
+            
+            calculateTotal();
+            
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function calculateTotal() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const totalEl = document.getElementById('booking-total');
+
+            if (checkin && checkout) {
+                const date1 = new Date(checkin);
+                const date2 = new Date(checkout);
+                const diffTime = Math.abs(date2 - date1);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                
+                if (diffDays > 0) {
+                    const total = diffDays * currentBookingPrice;
+                    totalEl.innerText = `KES ${total.toLocaleString()}`;
+                } else {
+                    totalEl.innerText = 'Invalid Dates';
+                }
+            } else {
+                totalEl.innerText = 'KES 0';
+            }
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            
+            if (new Date(checkout) <= new Date(checkin)) {
+                showToast("Check-out must be after Check-in.");
+                return;
+            }
+
+            const bookingData = {
+                room: currentBookingRoom,
+                checkin: checkin,
+                checkout: checkout,
+                guests: document.getElementById('guests').value,
+                name: document.getElementById('guest-name').value,
+                total: document.getElementById('booking-total').innerText,
+                date: new Date().toISOString()
+            };
+
+            // Save to LocalStorage
+            let bookings = JSON.parse(localStorage.getItem('laquita_bookings') || '[]');
+            bookings.push(bookingData);
+            localStorage.setItem('laquita_bookings', JSON.stringify(bookings));
+
+            closeBookingModal();
+            showToast("Booking successful! We look forward to hosting you.");
+            e.target.reset();
+        }
+
+        // --- Restaurant & Cart Logic ---
+        const menuItems = [
+            { id: 1, name: 'Nyama Choma', price: 1200, category: 'mains', desc: 'Grilled goat meat served with kachumbari.', img: 'https://images.unsplash.com/photo-1544025162-83161c567a14?auto=format&fit=crop&w=400&q=80' },
+            { id: 2, name: 'Pilau Beef', price: 850, category: 'mains', desc: 'Spiced rice cooked with beef, served with side salad.', img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80' },
+            { id: 3, name: 'Whole Tilapia & Ugali', price: 1500, category: 'mains', desc: 'Deep-fried Lake Victoria tilapia with traditional ugali.', img: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=400&q=80' },
+            { id: 4, name: 'English Breakfast', price: 950, category: 'breakfast', desc: 'Eggs, bacon, sausages, baked beans, toast, and tea/coffee.', img: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=400&q=80' },
+            { id: 5, name: 'Mandazi & Chai', price: 350, category: 'breakfast', desc: 'Kenyan tea served with 3 pieces of fresh mandazi.', img: 'https://images.unsplash.com/photo-1595155604169-c454e2bd69a4?auto=format&fit=crop&w=400&q=80' },
+            { id: 6, name: 'Fresh Tropical Juice', price: 400, category: 'drinks', desc: 'Mango, Passion, or Pineapple blend.', img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=80' },
+        ];
+
+        let cart = [];
+
+        function initRestaurant() {
+            renderMenu('all');
+            
+            // Filter listeners
+            document.querySelectorAll('.menu-filter').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Update active state
+                    document.querySelectorAll('.menu-filter').forEach(b => {
+                        b.classList.remove('bg-hotel-gold', 'text-white', 'active');
+                        b.classList.add('text-gray-600', 'dark:text-gray-300');
+                    });
+                    e.target.classList.remove('text-gray-600', 'dark:text-gray-300');
+                    e.target.classList.add('bg-hotel-gold', 'text-white', 'active');
+                    
+                    renderMenu(e.target.dataset.category);
+                });
+            });
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+            
+            filtered.forEach(item => {
+                const html = `
+                    <div class="bg-white dark:bg-hotel-darkcard rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800 flex flex-col h-full">
+                        <div class="h-48 overflow-hidden">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="font-playfair font-bold text-lg dark:text-white">${item.name}</h4>
+                                <span class="font-bold text-hotel-gold text-sm whitespace-nowrap">KES ${item.price.toLocaleString()}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 font-inter mb-4 flex-grow">${item.desc}</p>
+                            <button onclick="addToCart(${item.id})" class="w-full border border-hotel-gold text-hotel-gold hover:bg-hotel-gold hover:text-white py-2 rounded-xl transition-colors font-poppins text-xs uppercase tracking-wider font-bold">Add to Order</button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += html;
+            });
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(i => i.id === id);
+            
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            
+            updateCartUI();
+            showToast(`Added ${item.name} to cart.`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                totalEl.innerText = 'KES 0';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                
+                const html = `
+                    <div class="flex justify-between items-center bg-white dark:bg-hotel-dark p-3 rounded-lg border border-gray-100 dark:border-gray-700">
+                        <div class="flex-1">
+                            <h5 class="text-sm font-bold dark:text-white">${item.name}</h5>
+                            <div class="text-xs text-gray-500">KES ${item.price} x ${item.qty}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-sm text-hotel-gold">KES ${subtotal.toLocaleString()}</span>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-400 hover:text-red-600 transition"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            totalEl.innerText = `KES ${total.toLocaleString()}`;
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Your cart is empty.");
+                return;
+            }
+            
+            const name = document.getElementById('customer-name').value;
+            if (!name) {
+                showToast("Please enter your name or room number.");
+                document.getElementById('customer-name').focus();
+                return;
+            }
+
+            const notes = document.getElementById('order-notes').value;
+            
+            let message = `*NEW ORDER - LA QUITA HOTEL*\n`;
+            message += `---------------------------\n`;
+            message += `*Customer:* ${name}\n`;
+            if (notes) message += `*Notes:* ${notes}\n`;
+            message += `---------------------------\n*Items:*\n`;
+            
+            let total = 0;
+            cart.forEach(item => {
+                message += `- ${item.qty}x ${item.name} (KES ${item.price * item.qty})\n`;
+                total += (item.price * item.qty);
+            });
+            
+            message += `---------------------------\n`;
+            message += `*TOTAL: KES ${total.toLocaleString()}*\n`;
+            message += `Thank you!`;
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/254759713882?text=${encoded}`, '_blank');
+            
+            // Clear cart after redirect
+            cart = [];
+            updateCartUI();
+            document.getElementById('customer-name').value = '';
+            document.getElementById('order-notes').value = '';
+        }
+
+        // --- Other Form Handlers ---
+        function handleContact(e) {
+            e.preventDefault();
+            showToast("Thank you for reaching out! We will get back to you shortly.");
+            e.target.reset();
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            showToast("Subscribed to newsletter successfully.");
+            e.target.reset();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            showToast("Portal access authenticated. Welcome back!");
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('login-password');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>
